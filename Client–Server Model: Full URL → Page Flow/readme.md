@@ -724,4 +724,4 @@ HTML/CSS/JavaScript
 🌐 Web Page
 ```
 
-Understanding this entire chain gives you the foundation for understanding how modern web applications actually work — and later, how they can be tested and attacked from a security perspective.
+Understanding this entire chain gives the foundation for understanding how modern web applications actually work — and later, how they can be tested and attacked from a security perspective.
