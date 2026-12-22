@@ -155,8 +155,6 @@ PUT
 PATCH
 DELETE
 ```
-#### IDEMPOTENT HTTP METHOD
-An idempotent HTTP method is one where making the exact same request multiple times produces the exact same result on the server as making it just once.
 
 ---
 
@@ -207,8 +205,26 @@ DELETE /users/10
         ↓
 Delete user 10
 ```
+---
+
+#### IDEMPOTENT HTTP METHOD
+An idempotent HTTP method is one where making the exact same request multiple times produces the exact same result on the server as making it just once.
+
+Which HTTP Methods Are Idempotent?
+
+| HTTP Method | Idempotent? | Why / Real-World Example |
+|---|---|---|
+| GET | Yes | Reading a webpage or profile 10 times doesn't change the data on the server. |
+| PUT | Yes | Updating your email to `alex@example.com` 5 times leaves your email as `alex@example.com`. |
+| DELETE | Yes | Deleting user #42 removes that user. Sending the same DELETE request again leaves the user deleted, even if the response changes from `200 OK` to `404 Not Found`. |
+| HEAD / OPTIONS | Yes | Fetches response headers or information about allowed methods without changing server data. |
+| POST | No | Submitting a payment or creating a new comment 3 times can create 3 separate charges or comments. |
+| PATCH | Sometimes | Setting age to `25` is idempotent, but incrementing age by `+1` is not. |
+
+
 
 > **Important:** HTTP methods describe the intended semantics of a request. The actual behavior depends on how the web application implements the endpoint.
+
 
 ---
 
