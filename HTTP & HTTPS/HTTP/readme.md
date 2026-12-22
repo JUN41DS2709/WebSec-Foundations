@@ -155,6 +155,8 @@ PUT
 PATCH
 DELETE
 ```
+#### IDEMPOTENT HTTP METHOD
+An idempotent HTTP method is one where making the exact same request multiple times produces the exact same result on the server as making it just once.
 
 ---
 
