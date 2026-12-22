@@ -2,6 +2,9 @@
 
 HTTP (Hypertext Transfer Protocol) is an application-layer protocol used for communication between clients and web servers.
 
+HTTP is a stateless protocol
+HTTP being stateless means a website has "short-term memory loss"—it forgets who you are the second it finishes answering your request.
+
 It is one of the fundamental protocols used by the World Wide Web.
 
 ---
