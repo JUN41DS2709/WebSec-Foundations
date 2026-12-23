@@ -113,7 +113,7 @@ Both parties have successfully established the secure connection.
 
 They can now exchange encrypted application data.
 
-obsidian://open?vault=HACKING&file=Pasted%20image%2020261223180313.png
+![Alt text](handshake.png)
 
 ---
 
