@@ -314,7 +314,7 @@ Set-Cookie: session-id=xyz123; Secure; HttpOnly; SameSite=Lax
 
 ### `Secure`
 
-The cookie should only be sent over HTTPS.
+Tells the browser to send the cookie only over encrypted HTTPS connections , never on plain HTTP this stops an attacker on the network from snooping on cookies in transit.
 
 ### `HttpOnly`
 
