@@ -39,7 +39,7 @@ Here, `YOUR_API_KEY` represents the API key provided by WeatherAPI.
 
 ![Image 1](images/step-1-weatherapi.png)
 
-**Image 2 – API key and generated request URL**
+**Image 2 – API key generated**
 
 ![Image 2](images/step-1-api-key.png)
 
@@ -51,9 +51,9 @@ Next, I created a simple weather application using HTML, CSS, and JavaScript.
 
 The application takes a city name as input and displays its weather information.
 
-**Image 3 – Weather application source code**
+**Image 3 – Weather application**
 
-![Image 3](images/step-2-application-code.png)
+![Image 3](images/weather_app1.png)
 
 ---
 
@@ -86,8 +86,6 @@ JSON response received
 Weather information displayed
 ```
 
-**Image 4 – API integration in JavaScript**
-
 ![Image 4](images/step-3-api-integration.png)
 
 ---
@@ -106,7 +104,7 @@ http://127.0.0.1:5500/
 
 **Image 5 – Weather application UI**
 
-![Image 5](images/step-4-weather-app.png)
+![Image 5](images/weather_app.png)
 
 Now let's test whether everything works as expected.
 
@@ -114,13 +112,13 @@ I'll use **London** as an example.
 
 **Image 6 – Entering London as the city**
 
-![Image 6](images/test-london-input.png)
+![Image 6](images/weather_app1.png)
 
 After entering the city name, the application starts fetching the weather information.
 
 **Image 7 – Fetching weather information**
 
-![Image 7](images/test-fetching.png)
+![Image 7](images/weather_app1.1.png)
 
 And boom! Here are the results for London.
 
@@ -128,17 +126,17 @@ The application currently displays a temperature of **8.6°C**, along with other
 
 **Image 8 – Weather results for London**
 
-![Image 8](images/test-london-results.png)
+![Image 8](images/weather_app2.png)
 
 I tested the application with a few more city names to check whether it consistently retrieved and displayed the weather information.
 
 **Image 9 – Additional application test**
 
-![Image 9](images/test-city-1.png)
+![Image 9](images/weather_app3.png)
 
 **Image 10 – Additional application test**
 
-![Image 10](images/test-city-2.png)
+![Image 10](images/weather_app4.png)
 
 The application seems to be working as expected!
 
@@ -158,13 +156,13 @@ Let's try searching for London again.
 
 **Image 11 – Entering London again**
 
-![Image 11](images/burp-london-input.png)
+![Image 11](images/weather_app1.png)
 
 As soon as I submit the city name, the application starts fetching the weather information.
 
 **Image 12 – Application waiting for the API response**
 
-![Image 12](images/burp-fetching.png)
+![Image 12](images/weather_app1.1.png)
 
 However, the application won't receive the response while Burp Suite Intercept is holding the request.
 
@@ -174,7 +172,7 @@ Here we can see the outgoing request captured by the proxy!
 
 **Image 13 – Captured API request in Burp Suite**
 
-![Image 13](images/burp-captured-request.png)
+![Image 13](images/capturing_request.png)
 
 I forwarded the captured request to **Repeater** so that I could inspect and resend it manually.
 
@@ -182,7 +180,7 @@ Here's the captured request in Repeater.
 
 **Image 14 – Captured request in Repeater**
 
-![Image 14](images/burp-repeater-request.png)
+![Image 14](images/api_repeater.png)
 
 ### Inspecting the HTTP Request
 
@@ -213,7 +211,7 @@ A few interesting things to notice:
 
 **Image 15 – Detailed HTTP request**
 
-![Image 15](images/burp-request-details.png)
+![Image 15](images/Api_request.png)
 
 ### Inspecting the HTTP Response
 
@@ -232,13 +230,13 @@ A `200 OK` status code indicates that the server successfully processed the requ
 
 **Image 16 – API response with HTTP 200 status code**
 
-![Image 16](images/burp-response-200.png)
+![Image 16](images/Api_response.png)
 
 The response body contains the requested information in JSON format.
 
 **Image 17 – API response data in JSON**
 
-![Image 17](images/burp-json-response.png)
+![Image 17](images/api_json_data.png)
 
 Here's an example of some of the information returned:
 
@@ -291,13 +289,13 @@ Here's the current API key before regeneration.
 
 **Image 18 – Existing API key**
 
-![Image 18](images/api-key-before.png)
+![Image 18](images/step-1-api-key.png)
 
 After clicking the regenerate option, WeatherAPI displayed a confirmation popup:
 
 **Image 19 – API key regeneration confirmation**
 
-![Image 19](images/api-key-confirmation.png)
+![Image 19](images/revokin_1.png)
 
 The popup stated:
 
@@ -309,11 +307,11 @@ The previous API key was successfully invalidated, and a new key was generated.
 
 **Image 20 – API key regeneration confirmation / success**
 
-![Image 20](images/api-key-revoked.png)
+![Image 20](images/revoked.png)
 
 **Image 21 – Newly generated API key**
 
-![Image 21](images/new-api-key.png)
+![Image 21](images/new-key.png)
 
 ### Testing the Old API Key
 
@@ -327,7 +325,7 @@ And here's the result!
 
 **Image 22 – Sending the request with the previous API key**
 
-![Image 22](images/old-api-key-request.png)
+![Image 22](images/using_revoked_api.png)
 
 Instead of receiving the weather information, the server returned:
 
@@ -339,7 +337,7 @@ The response indicated that the API key was invalid.
 
 **Image 23 – 401 Unauthorized response**
 
-![Image 23](images/invalid-api-key-response.png)
+![Image 23](images/invalid_api_key.png)
 
 This confirms that the previous API key could no longer be used to access the API.
 
